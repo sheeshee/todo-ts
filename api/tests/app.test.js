@@ -17,7 +17,7 @@ test("pongs ping", async () => {
 
 test("creates task", async () => {
   const response = await api
-    .post('/task')
+    .post('/tasks')
     .send({
       description: "some task description",
       due: "2026-01-01",
@@ -37,7 +37,7 @@ test("fetches task", async () => {
   })
 
   const response = await api
-    .get('/task/1')
+    .get('/tasks/1')
     .expect(200)
 
   assert.deepStrictEqual(response.body, {

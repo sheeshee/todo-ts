@@ -15,14 +15,14 @@ app.get("/ping", (req: Request, resp: Response) => {
   resp.send("pong")
 })
 
-app.post("/task", (req: Request, resp: Response) => {
+app.post("/tasks", (req: Request, resp: Response) => {
   const task = req.body
   const id = db.add(task)
   resp.status(201).json({"id": id})
 })
 
 
-app.get("/task/:id", (req: Request, resp: Response) => {
+app.get("/tasks/:id", (req: Request, resp: Response) => {
   const id = req.params.id
   if (!id){
     resp.status(400).send()
