@@ -60,3 +60,38 @@ test("deletes task", async () => {
 
   assert.strictEqual(db.get(1), undefined)
 })
+
+
+test("lists tasks", async () => {
+  db.add({
+    description: "one",
+    due: "2026-01-01",
+    isComplete: true
+  })
+  db.add({
+    description: "two",
+    due: "2026-01-01",
+    isComplete: true
+  })
+
+  const response = await api.get("/tasks/").expect(200)
+
+  assert.deepStrictEqual(
+    response.body,
+    [
+      {
+        description: 'one',
+        due: '2026-01-01',
+        id: 1,
+        isComplete: true
+      },
+      {
+        description: "two",
+        due: "2026-01-01",
+        id: 2,
+        isComplete: true,
+      }
+    ]
+  )
+})
+

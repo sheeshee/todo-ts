@@ -15,6 +15,12 @@ app.get("/ping", (req: Request, resp: Response) => {
   resp.send("pong")
 })
 
+
+app.get("/tasks", (req: Request, resp: Response) => {
+  resp.send(db.list())
+})
+
+
 app.post("/tasks", (req: Request, resp: Response) => {
   const task = req.body
   const id = db.add(task)
