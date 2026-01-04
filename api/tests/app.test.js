@@ -1,12 +1,29 @@
-import { test } from "node:test"
+import { test, beforeEach } from "node:test"
 import assert from "node:assert"
 import supertest from "supertest"
 import app from "../src/app.ts"
+import { db } from "../src/db.ts"
 
 const api = supertest(app)
 
-test("ping pongs", async () => {
+beforeEach(async () => db.reset())
+
+test("pongs ping", async () => {
   const response = await api.get('/ping')
   assert.strictEqual(response.text, "pong")
+})
+
+
+test("creates task", async () => {
+  const response = await api
+    .post('/task')
+    .send({
+      description: "some task description",
+      due: "2026-01-01",
+      isComplete: false
+    })
+    .expect(201)
+
+  assert.strictEqual(response.body.id, 1)
 })
 
