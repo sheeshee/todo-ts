@@ -8,6 +8,7 @@ const api = supertest(app)
 
 beforeEach(async () => db.reset())
 
+
 test("pongs ping", async () => {
   const response = await api.get('/ping')
   assert.strictEqual(response.text, "pong")
@@ -25,5 +26,25 @@ test("creates task", async () => {
     .expect(201)
 
   assert.strictEqual(response.body.id, 1)
+})
+
+
+test("fetches task", async () => {
+  db.add({
+    description: "some task",
+    due: "2026-01-01",
+    isComplete: false
+  })
+
+  const response = await api
+    .get('/task/1')
+    .expect(200)
+
+  assert.deepStrictEqual(response.body, {
+    id: 1,
+    description: "some task",
+    due: "2026-01-01",
+    isComplete: false,
+  })
 })
 

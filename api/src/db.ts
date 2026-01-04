@@ -19,6 +19,10 @@ class InMemoryDatabase {
     this.tasks = new Map<number, Task>()
     this.idCounter = 0
   }
+
+  get(id: number){
+    return this.tasks.get(id)
+  }
 }
 
 const db = new InMemoryDatabase()

@@ -21,4 +21,16 @@ app.post("/task", (req: Request, resp: Response) => {
   resp.status(201).json({"id": id})
 })
 
+
+app.get("/task/:id", (req: Request, resp: Response) => {
+  const id = req.params.id
+  if (!id){
+    resp.status(400).send()
+  } else {
+    const task = db.get(parseInt(id))
+    resp.json({id: parseInt(id), ...task})
+  }
+})
+
+
 export default app;
