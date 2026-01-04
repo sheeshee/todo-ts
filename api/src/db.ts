@@ -23,6 +23,10 @@ class InMemoryDatabase {
   get(id: number){
     return this.tasks.get(id)
   }
+
+  delete(id: number){
+    this.tasks.delete(id)
+  }
 }
 
 const db = new InMemoryDatabase()

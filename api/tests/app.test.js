@@ -48,3 +48,15 @@ test("fetches task", async () => {
   })
 })
 
+
+test("deletes task", async () => {
+  db.add({
+    description: "some task",
+    due: "2026-01-01",
+    isComplete: false
+  })
+
+  await api.delete("/tasks/1").expect(200)
+
+  assert.strictEqual(db.get(1), undefined)
+})

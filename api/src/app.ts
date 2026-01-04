@@ -33,4 +33,14 @@ app.get("/tasks/:id", (req: Request, resp: Response) => {
 })
 
 
+app.delete("/tasks/:id", (req: Request, resp: Response) => {
+  const id = req.params.id
+  if (!id){
+    resp.status(400).send()
+  } else {
+    db.delete(parseInt(id))
+    resp.status(200).send()
+  }
+})
+
 export default app;
