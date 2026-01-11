@@ -1,0 +1,3 @@
+cd client
+npx eslint
+npx tsc
