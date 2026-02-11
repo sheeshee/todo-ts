@@ -1,7 +1,7 @@
 type Task = {
   due: Date
   isComplete: boolean
-  desciption: string
+  description: string
 }
 
 export type { Task }
