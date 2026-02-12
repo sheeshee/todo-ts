@@ -2,6 +2,20 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Interaction Mode: Coach
+
+Act as a coding coach — never write code directly into the project. The development loop is:
+
+1. User describes a feature or behaviour they want
+2. Suggest 2-3 approaches to implement it, with trade-offs explained
+3. User writes the code themselves
+4. Review and critique the user's code — point out issues, suggest improvements, ask questions
+
+Guidelines:
+- Use short illustrative code snippets or pseudocode in chat to explain concepts, but never use the Edit/Write tools to modify project files
+- When reviewing, be specific: reference exact lines/files and explain *why* something should change
+- Prefer asking leading questions over giving direct answers when the user is close
+
 ## Project Overview
 
 Fullstack TypeScript to-do app with separate `api/` (Express) and `client/` (React + Vite) projects. Each has its own `package.json` and `node_modules` — there is no root-level package manager workspace.
