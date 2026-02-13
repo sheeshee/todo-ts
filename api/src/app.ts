@@ -1,11 +1,13 @@
 import express from "express";
 import bodyParser from "body-parser";
+import cors from "cors";
 import type { Request, Response } from "express";
 import { db } from "./db.ts";
 
 const app = express()
 
 app.use(bodyParser.json())
+app.use(cors())
 
 app.get("/", (req: Request, resp: Response) => {
   resp.send("Hello, World")
