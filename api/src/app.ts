@@ -3,6 +3,7 @@ import bodyParser from "body-parser";
 import cors from "cors";
 import type { Request, Response } from "express";
 import { db } from "./db.ts";
+import { validateTask } from "./task.ts";
 
 const app = express()
 
@@ -24,7 +25,7 @@ app.get("/tasks", (req: Request, resp: Response) => {
 
 
 app.post("/tasks", (req: Request, resp: Response) => {
-  const task = req.body
+  const task = validateTask(req.body)
   const id = db.add(task)
   resp.status(201).json({"id": id})
 })
