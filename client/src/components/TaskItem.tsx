@@ -4,10 +4,11 @@ type Task = {
   due: Date
 }
 
-const Task = ({description, isComplete, due}: Task) => {
+const TaskItem = ({description, isComplete, due}: Task) => {
   return (
-    <>{description} ({isComplete}) [{due}]</>
+    <>{description} ({isComplete}) [{due.toDateString()}]</>
   )
 };
 
-export default Task;
+export type { Task };
+export default TaskItem;
