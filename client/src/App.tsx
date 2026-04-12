@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import AddTaskForm from './components/AddTaskForm'
 import TaskList from './components/TaskList';
-import type { Task } from './components/TaskItem';
+import type { Task } from './types/task.ts';
 
 function App() {
   const [tasks, setTasks] = useState<Task[]>([]);

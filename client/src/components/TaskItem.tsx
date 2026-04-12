@@ -1,8 +1,4 @@
-type Task = {
-  description: string
-  isComplete: boolean
-  due: Date
-}
+import type { Task } from '../types/task.ts'
 
 const TaskItem = ({description, isComplete, due}: Task) => {
   return (
@@ -10,5 +6,4 @@ const TaskItem = ({description, isComplete, due}: Task) => {
   )
 };
 
-export type { Task };
 export default TaskItem;

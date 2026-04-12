@@ -1,5 +1,5 @@
 import TaskItem from './TaskItem.tsx'
-import type { Task } from './TaskItem.tsx';
+import type { Task } from '../types/task.ts'
 
 
 type TaskListProps = {
