@@ -13,7 +13,15 @@ function App() {
   }
 
   const addTask = (task: Task) => {
-    setTasks( (prevTasks) => [...prevTasks, task] )
+    setTasks( prevTasks => [...prevTasks, task] )
+  }
+
+  const removeTask = (id: number) => {
+    setTasks( prevTasks => prevTasks.filter( t => t.id !== id) )
+  }
+
+  const setTaskCheckState = (id: number, isComplete: boolean) => {
+    setTasks( prevTasks => prevTasks.map( t => t.id === id? { ...t, isComplete: isComplete } : t ) )
   }
 
   useEffect(() => {
@@ -26,7 +34,7 @@ function App() {
   return (
     <>
       <AddTaskForm addTask={addTask} />
-      <TaskList tasks={tasks}/>
+      <TaskList tasks={tasks} removeTask={removeTask} setTaskCheckState={setTaskCheckState} />
     </>
   )
 }

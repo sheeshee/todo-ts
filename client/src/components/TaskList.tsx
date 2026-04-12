@@ -4,17 +4,15 @@ import type { Task } from '../types/task.ts'
 
 type TaskListProps = {
   tasks: Task[]
+  removeTask: (id: number) => void
+  setTaskCheckState: (id: number, isComplete: boolean) => void
 }
 
-const TaskList = ({tasks}: TaskListProps)  => {
+const TaskList = ({tasks, removeTask, setTaskCheckState}: TaskListProps)  => {
   return (
     <ol>
       {tasks.map((task, i) => <li key={i}>
-        <TaskItem
-          description={task.description}
-          due={task.due}
-          isComplete={task.isComplete}
-        />
+        <TaskItem task={task} removeTask={removeTask} setTaskCheckState={setTaskCheckState} />
       </li>)}
 
     </ol>

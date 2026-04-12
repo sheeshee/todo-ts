@@ -31,6 +31,10 @@ class InMemoryDatabase {
   list(){
     return Array.from(this.tasks, ([key, value]) => ({ id: key, ...value }))
   }
+
+  update(id: number, task: Task){
+    this.tasks.set(id, task)
+  }
 }
 
 const db = new InMemoryDatabase()

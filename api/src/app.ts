@@ -52,4 +52,18 @@ app.delete("/tasks/:id", (req: Request, resp: Response) => {
   }
 })
 
+
+app.patch("/tasks/:id", (req: Request, resp: Response) => {
+  const raw_id = req.params.id || ""
+  const isComplete = req.body.isComplete
+  const id = parseInt(raw_id)
+  const task = db.get(id)
+  if (task === null || task === undefined){
+    return resp.status(404).send()
+  }
+  task.isComplete = isComplete;
+  db.update(id, task)
+  resp.send({isComplete: task.isComplete})
+})
+
 export default app;
