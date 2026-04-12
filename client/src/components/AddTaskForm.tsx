@@ -28,7 +28,7 @@ const AddTaskForm = ({ addTask }: AddTaskFormProps) => {
     )
   }
   return (
-    <form action={handleSubmit}>
+    <form className="addTaskForm" action={handleSubmit}>
       <input name="description" type="text" placeholder="What to do..." required />
       <input name="due" type="date" required />
       <input type="submit" value="Add Task"/>

@@ -1,4 +1,5 @@
 import type { Task } from '../types/task.ts'
+import { FaCheckSquare, FaRegSquare, FaTrash } from 'react-icons/fa'
 
 type TaskItemProps = {
   task: Task
@@ -31,11 +32,17 @@ const TaskItem = ({task, removeTask, setTaskCheckState}:TaskItemProps) => {
   }
 
   return (
-    <div>
-      {task.description} [{task.due.toDateString()}]
-      <input checked={task.isComplete} type="checkbox" onChange={handleCheck}/>
-      <button onClick={handleDelete}>Delete</button>
-    </div>
+    <>
+      <span>{task.description}</span><span>{task.due.toLocaleDateString()}</span>
+      <label>
+      <input
+        checked={task.isComplete}
+        type="checkbox"
+        onChange={handleCheck}
+        style={{ display: 'none' }}
+      />{task.isComplete ? <FaCheckSquare /> : <FaRegSquare /> }</label>
+      <button className="trash-button" onClick={handleDelete}><FaTrash/></button>
+    </>
   )
 };
 
