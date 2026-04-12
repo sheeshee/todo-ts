@@ -12,6 +12,10 @@ function App() {
     setTasks(tasks);
   }
 
+  const addTask = (task: Task) => {
+    setTasks( (prevTasks) => [...prevTasks, task] )
+  }
+
   useEffect(() => {
     const url = `${import.meta.env.VITE_API_URL}/tasks`;
     fetch(url)
@@ -21,7 +25,7 @@ function App() {
 
   return (
     <>
-      <AddTaskForm />
+      <AddTaskForm addTask={addTask} />
       <TaskList tasks={tasks}/>
     </>
   )
