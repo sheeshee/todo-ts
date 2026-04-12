@@ -11,7 +11,7 @@ type TaskListProps = {
 const TaskList = ({tasks, removeTask, setTaskCheckState}: TaskListProps)  => {
   return (
     <ol>
-      {tasks.map((task, i) => <li key={i}>
+      {tasks.toSorted((a, b) => (a.isComplete - b.isComplete)).map((task, i) => <li key={i}>
         <TaskItem task={task} removeTask={removeTask} setTaskCheckState={setTaskCheckState} />
       </li>)}
 
